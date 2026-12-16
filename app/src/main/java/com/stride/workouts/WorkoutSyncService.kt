@@ -40,6 +40,7 @@ class WorkoutSyncService : WearableListenerService() {
                     startedAt = data.getLong("startedAt"),
                     durationSeconds = data.getLong("durationSeconds"),
                     averageHeartRate = data.getInt("averageHeartRate").takeIf { it > 0 },
+                    calories = data.getInt("calories").takeIf { it > 0 },
                     heartRateSamples = seconds.indices.mapNotNull { index ->
                         val value = bpm.getOrNull(index) ?: return@mapNotNull null
                         HeartRateSample(seconds[index], value)

@@ -7,8 +7,13 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.os.Build
 import android.os.IBinder
+import android.os.Looper
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +53,7 @@ object WorkoutSessionUi {
 /** Owns the Health Services callback and timer for the full workout, even when the screen sleeps. */
 class WorkoutRecordingService : Service() {
     private val exerciseClient by lazy { HealthServices.getClient(this).exerciseClient }
+    private val locationManager by lazy { getSystemService(LocationManager::class.java) }
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val preferences by lazy { getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) }
 
@@ -58,6 +64,12 @@ class WorkoutRecordingService : Service() {
     private var pauseStartedMs = 0L
     private val heartRateBuckets = sortedMapOf<Int, Pair<Int, Int>>()
     private val locationSamples = sortedMapOf<Int, WatchLocationSample>()
+    private var locationUpdatesStarted = false
+    private var caloriesBurned = 0.0
+
+    private val locationListener = object : LocationListener {
+        override fun onLocationChanged(location: Location) = recordLocation(location)
+    }
 
     private val updateCallback = object : ExerciseUpdateCallback {
         override fun onRegistered() {
@@ -69,6 +81,9 @@ class WorkoutRecordingService : Service() {
         }
 
         override fun onExerciseUpdateReceived(update: ExerciseUpdate) {
+            update.latestMetrics.getData(DataType.CALORIES).forEach { point ->
+                if (point.value.isFinite() && point.value > 0.0) caloriesBurned += point.value
+            }
             update.latestMetrics.getData(DataType.HEART_RATE_BPM).forEach { point ->
                 val bpm = point.value.toInt()
                 if (bpm in 30..240) {
@@ -79,18 +94,6 @@ class WorkoutRecordingService : Service() {
                             val second = ((elapsed / 5_000) * 5).toInt()
                             val (total, count) = heartRateBuckets[second] ?: (0 to 0)
                             heartRateBuckets[second] = (total + bpm) to (count + 1)
-                        }
-                    }
-                }
-            }
-            if (workoutKind == "Run" || workoutKind == "Walk") {
-                update.latestMetrics.getData(DataType.LOCATION).forEach { point ->
-                    if (WorkoutSessionUi.isActive && !WorkoutSessionUi.isPaused) {
-                        val elapsed = point.timeDurationFromBoot.toMillis() - startedElapsedMs - totalPausedMs
-                        val location = point.value
-                        if (elapsed >= 0 && location.latitude.isFinite() && location.longitude.isFinite()) {
-                            val second = ((elapsed / 5_000) * 5).toInt()
-                            locationSamples[second] = WatchLocationSample(second, location.latitude, location.longitude)
                         }
                     }
                 }
@@ -186,6 +189,7 @@ class WorkoutRecordingService : Service() {
         pauseStartedMs = 0L
         heartRateBuckets.clear()
         locationSamples.clear()
+        caloriesBurned = 0.0
         WorkoutSessionUi.kind = kind
         WorkoutSessionUi.elapsedSeconds = 0L
         WorkoutSessionUi.heartRate = null
@@ -200,25 +204,29 @@ class WorkoutRecordingService : Service() {
             else -> ExerciseType.EXERCISE_CLASS
         }
         val isLocationWorkout = kind == "Run" || kind == "Walk"
-        val dataTypes = if (isLocationWorkout) {
-            setOf(DataType.HEART_RATE_BPM, DataType.LOCATION)
-        } else setOf(DataType.HEART_RATE_BPM)
-        val config = ExerciseConfig.builder(exerciseType)
-            .setDataTypes(dataTypes)
-            .setIsGpsEnabled(isLocationWorkout)
-            .build()
-
         exerciseClient.setUpdateCallback(updateCallback)
         serviceScope.launch {
-            runCatching { exerciseClient.startExerciseAsync(config).await() }
+            runCatching {
+                val capabilities = exerciseClient.getCapabilitiesAsync().await()
+                val supported = capabilities.getExerciseTypeCapabilities(exerciseType).supportedDataTypes
+                val requestedTypes = buildSet {
+                    add(DataType.HEART_RATE_BPM)
+                    if (DataType.CALORIES in supported) add(DataType.CALORIES)
+                }
+                exerciseClient.startExerciseAsync(
+                    ExerciseConfig.builder(exerciseType).setDataTypes(requestedTypes).build()
+                ).await()
+            }
                 .onSuccess {
                     WorkoutSessionUi.isActive = true
                     WorkoutSessionUi.status = "Workout in progress"
+                    if (isLocationWorkout) startLocationUpdates()
                     saveSession()
                     sendLiveProgress()
                 }
                 .onFailure { error ->
                     WorkoutSessionUi.status = "Could not start workout: ${error.message ?: "try again"}"
+                    stopLocationUpdates()
                     stopForeground(STOP_FOREGROUND_REMOVE)
                     stopSelf()
                 }
@@ -234,6 +242,7 @@ class WorkoutRecordingService : Service() {
                     WorkoutSessionUi.elapsedSeconds = activeElapsedSeconds(pauseStartedMs)
                     WorkoutSessionUi.isPaused = true
                     WorkoutSessionUi.status = "Workout paused"
+                    stopLocationUpdates()
                     saveSession()
                     sendLiveProgress()
                 }
@@ -250,6 +259,7 @@ class WorkoutRecordingService : Service() {
                     pauseStartedMs = 0L
                     WorkoutSessionUi.isPaused = false
                     WorkoutSessionUi.status = "Workout in progress"
+                    startLocationUpdates()
                     saveSession()
                     sendLiveProgress()
                 }
@@ -259,6 +269,7 @@ class WorkoutRecordingService : Service() {
 
     private fun finishWorkout() {
         if (!WorkoutSessionUi.isActive) return
+        stopLocationUpdates()
         serviceScope.launch {
             runCatching { exerciseClient.endExerciseAsync().await() }
             WorkoutSessionUi.elapsedSeconds = if (WorkoutSessionUi.isPaused) {
@@ -280,6 +291,49 @@ class WorkoutRecordingService : Service() {
 
     private fun activeElapsedSeconds(now: Long = SystemClock.elapsedRealtime()): Long =
         ((now - startedElapsedMs - totalPausedMs).coerceAtLeast(0L) / 1_000L)
+
+    private fun startLocationUpdates() {
+        if (workoutKind != "Run" && workoutKind != "Walk" || locationUpdatesStarted) return
+        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            WorkoutSessionUi.status = "Allow location access to record your route"
+            return
+        }
+        runCatching {
+            locationManager.requestLocationUpdates(
+                LocationManager.GPS_PROVIDER,
+                LOCATION_UPDATE_INTERVAL_MS,
+                0f,
+                locationListener,
+                Looper.getMainLooper()
+            )
+            locationUpdatesStarted = true
+        }.onFailure {
+            WorkoutSessionUi.status = "Route tracking could not start: ${it.message ?: "check location settings"}"
+        }
+    }
+
+    private fun stopLocationUpdates() {
+        if (!locationUpdatesStarted) return
+        runCatching { locationManager.removeUpdates(locationListener) }
+        locationUpdatesStarted = false
+    }
+
+    private fun recordLocation(location: Location) {
+        if (!WorkoutSessionUi.isActive || WorkoutSessionUi.isPaused) return
+        if (location.hasAccuracy() && location.accuracy > MAX_ROUTE_ACCURACY_METERS) return
+        val elapsedMs = location.elapsedRealtimeNanos / 1_000_000L - startedElapsedMs - totalPausedMs
+        if (elapsedMs < 0L || !location.latitude.isFinite() || !location.longitude.isFinite()) return
+
+        val second = ((elapsedMs / LOCATION_BUCKET_MS) * (LOCATION_BUCKET_MS / 1_000L)).toInt()
+        val previous = locationSamples.values.lastOrNull()
+        if (previous != null) {
+            val distance = FloatArray(1)
+            Location.distanceBetween(previous.latitude, previous.longitude, location.latitude, location.longitude, distance)
+            if (distance[0] < MIN_ROUTE_MOVEMENT_METERS && !locationSamples.containsKey(second)) return
+        }
+        locationSamples[second] = WatchLocationSample(second, location.latitude, location.longitude)
+        saveSession()
+    }
 
     private suspend fun sendLiveProgress() {
         runCatching {
@@ -316,6 +370,7 @@ class WorkoutRecordingService : Service() {
             dataMap.putLong("startedAt", start)
             dataMap.putLong("durationSeconds", WorkoutSessionUi.elapsedSeconds)
             dataMap.putInt("averageHeartRate", average)
+            if (caloriesBurned > 0.0) dataMap.putInt("calories", caloriesBurned.toInt())
             dataMap.putIntegerArrayList("heartRateSeconds", ArrayList(heartRates.map { it.first }))
             dataMap.putIntegerArrayList("heartRateBpm", ArrayList(heartRates.map { it.second }))
             dataMap.putIntegerArrayList("locationSeconds", ArrayList(locationSamples.values.map { it.seconds }))
@@ -341,6 +396,7 @@ class WorkoutRecordingService : Service() {
             .putLong(KEY_STARTED_AT, startedAt)
             .putLong(KEY_ELAPSED, WorkoutSessionUi.elapsedSeconds)
             .putBoolean(KEY_PAUSED, WorkoutSessionUi.isPaused)
+            .putFloat(KEY_CALORIES, caloriesBurned.toFloat())
             .putString(KEY_HEART_RATES, heartRates.toString())
             .putString(KEY_LOCATIONS, locations.toString())
             .apply()
@@ -350,6 +406,7 @@ class WorkoutRecordingService : Service() {
         preferences.edit().clear().apply()
         heartRateBuckets.clear()
         locationSamples.clear()
+        caloriesBurned = 0.0
     }
 
     private fun restoreExistingWorkout(commandAfterRestore: String? = null) {
@@ -371,8 +428,10 @@ class WorkoutRecordingService : Service() {
                     pauseStartedMs = if (WorkoutSessionUi.isPaused) SystemClock.elapsedRealtime() else 0L
                     WorkoutSessionUi.isActive = true
                     WorkoutSessionUi.status = if (WorkoutSessionUi.isPaused) "Workout paused" else "Workout in progress"
+                    caloriesBurned = preferences.getFloat(KEY_CALORIES, 0f).toDouble()
                     restoreSamples()
                     exerciseClient.setUpdateCallback(updateCallback)
+                    if ((workoutKind == "Run" || workoutKind == "Walk") && !WorkoutSessionUi.isPaused) startLocationUpdates()
                     sendLiveProgress()
                     commandAfterRestore?.let(::performCommand)
                 }
@@ -412,6 +471,7 @@ class WorkoutRecordingService : Service() {
     }
 
     override fun onDestroy() {
+        stopLocationUpdates()
         serviceScope.cancel()
         super.onDestroy()
     }
@@ -426,6 +486,10 @@ class WorkoutRecordingService : Service() {
         const val EXTRA_KIND = "kind"
         private const val CHANNEL = "workout_recording"
         private const val NOTIFICATION_ID = 27
+        private const val LOCATION_UPDATE_INTERVAL_MS = 5_000L
+        private const val LOCATION_BUCKET_MS = 5_000L
+        private const val MIN_ROUTE_MOVEMENT_METERS = 2f
+        private const val MAX_ROUTE_ACCURACY_METERS = 50f
         private const val PREFERENCES = "active_watch_workout"
         private const val KEY_ACTIVE = "active"
         private const val KEY_KIND = "kind"
@@ -434,6 +498,7 @@ class WorkoutRecordingService : Service() {
         private const val KEY_PAUSED = "paused"
         private const val KEY_HEART_RATES = "heart_rates"
         private const val KEY_LOCATIONS = "locations"
+        private const val KEY_CALORIES = "calories"
 
         fun start(context: Context, kind: String) {
             val intent = Intent(context, WorkoutRecordingService::class.java)

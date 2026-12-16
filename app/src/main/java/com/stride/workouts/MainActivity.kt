@@ -567,9 +567,17 @@ private fun WorkoutCard(workout: Workout, onClick: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Text(details.joinToString(" · "), color = Color.Gray, style = MaterialTheme.typography.bodySmall)
         }
-        if (workout.heartRateSamples.isNotEmpty()) {
+        if (workout.heartRateSamples.isNotEmpty() || workout.locationSamples.size >= 2) {
             Spacer(Modifier.height(10.dp))
-            Text(if (workout.locationSamples.isNotEmpty()) "View heart-rate chart and route" else "View heart-rate chart", color = Navy, style = MaterialTheme.typography.labelLarge)
+            Text(
+                when {
+                    workout.heartRateSamples.isNotEmpty() && workout.locationSamples.size >= 2 -> "View heart-rate chart and route"
+                    workout.locationSamples.size >= 2 -> "View route"
+                    else -> "View heart-rate chart"
+                },
+                color = Navy,
+                style = MaterialTheme.typography.labelLarge
+            )
         }
     }
 }
@@ -779,6 +787,8 @@ private fun WorkoutDetailsDialog(workout: Workout, onDismiss: () -> Unit, onDele
                 if (workout.locationSamples.size >= 2) {
                     Text("ROUTE", fontWeight = FontWeight.Bold)
                     WorkoutRouteMap(workout.locationSamples)
+                } else if (workout.kind == "Run" || workout.kind == "Walk") {
+                    Text("No GPS route was recorded for this workout.", color = Color.Gray)
                 }
             }
         }

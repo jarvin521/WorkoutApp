@@ -66,223 +66,222 @@
 37-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:3:82-114
 38        android:roundIcon="@mipmap/ic_launcher"
 38-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:3:150-189
-39        android:testOnly="true"
-40        android:theme="@android:style/Theme.Material.Light.NoActionBar" >
-40-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:3:18-81
-41        <activity
-41-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:4:9-9:20
-42            android:name="com.stride.workouts.MainActivity"
-42-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:4:19-47
-43            android:exported="true" >
-43-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:4:48-71
-44            <intent-filter>
-44-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:5:13-8:29
-45                <action android:name="android.intent.action.MAIN" />
-45-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:6:17-69
-45-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:6:25-66
-46
-47                <category android:name="android.intent.category.LAUNCHER" />
-47-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:7:17-77
-47-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:7:27-74
-48            </intent-filter>
-49        </activity>
-50
-51        <service
-51-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:10:9-15:19
-52            android:name="com.stride.workouts.WorkoutSyncService"
-52-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:10:18-52
-53            android:exported="true" >
-53-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:10:53-76
-54            <intent-filter>
-54-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:11:13-14:29
-55                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
-55-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:12:17-87
-55-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:12:25-84
-56
-57                <data
-57-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:17-94
-58                    android:host="*"
-58-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:45-61
-59                    android:pathPrefix="/workout"
-59-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:62-91
-60                    android:scheme="wear" />
-60-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:23-44
-61            </intent-filter>
-62        </service>
-63
-64        <uses-library
-64-->[androidx.wear:wear-remote-interactions:1.2.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\453dc06b294e1021f3314fe7cd46e724\workspace\transformed\wear-remote-interactions-1.2.0\AndroidManifest.xml:23:9-25:40
-65            android:name="wear-sdk"
-65-->[androidx.wear:wear-remote-interactions:1.2.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\453dc06b294e1021f3314fe7cd46e724\workspace\transformed\wear-remote-interactions-1.2.0\AndroidManifest.xml:24:13-36
-66            android:required="false" />
-66-->[androidx.wear:wear-remote-interactions:1.2.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\453dc06b294e1021f3314fe7cd46e724\workspace\transformed\wear-remote-interactions-1.2.0\AndroidManifest.xml:25:13-37
-67
-68        <activity
-68-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
-69            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-69-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
-70            android:exported="false"
-70-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
-71            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-71-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
-72
-73        <provider
-73-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:29:9-37:20
-74            android:name="androidx.startup.InitializationProvider"
-74-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:30:13-67
-75            android:authorities="com.stride.workouts.androidx-startup"
-75-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:31:13-68
-76            android:exported="false" >
-76-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:32:13-37
-77            <meta-data
-77-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:34:13-36:52
-78                android:name="androidx.work.WorkManagerInitializer"
-78-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:35:17-68
-79                android:value="androidx.startup" />
-79-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:36:17-49
-80            <meta-data
-80-->[androidx.emoji2:emoji2:1.3.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\1e681d3d9a46dcc64aed5dc782e6466a\workspace\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-81                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-81-->[androidx.emoji2:emoji2:1.3.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\1e681d3d9a46dcc64aed5dc782e6466a\workspace\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-82                android:value="androidx.startup" />
-82-->[androidx.emoji2:emoji2:1.3.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\1e681d3d9a46dcc64aed5dc782e6466a\workspace\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-83            <meta-data
-83-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\d35af1cc73e6cf8b6a3ffd66f46f861d\workspace\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
-84                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-84-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\d35af1cc73e6cf8b6a3ffd66f46f861d\workspace\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
-85                android:value="androidx.startup" />
-85-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\d35af1cc73e6cf8b6a3ffd66f46f861d\workspace\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
-86            <meta-data
-86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-87                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-87-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-88                android:value="androidx.startup" />
-88-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-89        </provider>
-90
-91        <service
-91-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:39:9-45:35
-92            android:name="androidx.work.impl.background.systemjob.SystemJobService"
-92-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:40:13-84
-93            android:directBootAware="false"
-93-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:41:13-44
-94            android:enabled="@bool/enable_system_job_service_default"
-94-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:42:13-70
-95            android:exported="true"
-95-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:43:13-36
-96            android:permission="android.permission.BIND_JOB_SERVICE" />
-96-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:44:13-69
-97        <service
-97-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:46:9-52:35
-98            android:name="androidx.work.impl.foreground.SystemForegroundService"
-98-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:47:13-81
-99            android:directBootAware="false"
-99-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:48:13-44
-100            android:enabled="@bool/enable_system_foreground_service_default"
-100-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:49:13-77
-101            android:exported="false" />
-101-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:50:13-37
-102
-103        <receiver
-103-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:54:9-59:35
-104            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
-104-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:55:13-88
-105            android:directBootAware="false"
-105-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:56:13-44
-106            android:enabled="true"
-106-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:57:13-35
-107            android:exported="false" />
-107-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:58:13-37
-108        <receiver
-108-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:60:9-69:20
-109            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
-109-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:61:13-88
-110            android:directBootAware="false"
-110-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:62:13-44
-111            android:enabled="false"
-111-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:63:13-36
-112            android:exported="false" >
-112-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:64:13-37
-113            <intent-filter>
-113-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:66:13-68:29
-114                <action android:name="android.intent.action.BOOT_COMPLETED" />
-114-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:67:17-79
-114-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:67:25-76
-115            </intent-filter>
-116        </receiver>
-117        <receiver
-117-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:70:9-80:20
-118            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
-118-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:71:13-78
-119            android:directBootAware="false"
-119-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:72:13-44
-120            android:enabled="true"
-120-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:73:13-35
-121            android:exported="true"
-121-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:74:13-36
-122            android:permission="android.permission.DUMP" >
-122-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:75:13-57
-123            <intent-filter>
-123-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:77:13-79:29
-124                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
-124-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:78:17-88
-124-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:78:25-85
-125            </intent-filter>
-126        </receiver>
-127
-128        <service
-128-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:24:9-28:63
-129            android:name="androidx.room.MultiInstanceInvalidationService"
-129-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:25:13-74
-130            android:directBootAware="true"
-130-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:26:13-43
-131            android:exported="false" />
-131-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:27:13-37
-132
-133        <meta-data
-133-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\b3f0588c4cf8a1821e616001f71278e3\workspace\transformed\play-services-basement-18.10.0\AndroidManifest.xml:21:9-23:69
-134            android:name="com.google.android.gms.version"
-134-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\b3f0588c4cf8a1821e616001f71278e3\workspace\transformed\play-services-basement-18.10.0\AndroidManifest.xml:22:13-58
-135            android:value="@integer/google_play_services_version" />
-135-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\b3f0588c4cf8a1821e616001f71278e3\workspace\transformed\play-services-basement-18.10.0\AndroidManifest.xml:23:13-66
-136
-137        <receiver
-137-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-138            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-138-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-139            android:directBootAware="false"
-139-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-140            android:enabled="true"
-140-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-141            android:exported="true"
-141-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-142            android:permission="android.permission.DUMP" >
-142-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-143            <intent-filter>
-143-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-144                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-144-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-144-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-145            </intent-filter>
-146            <intent-filter>
-146-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-147                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-147-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-147-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-148            </intent-filter>
-149            <intent-filter>
-149-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-150                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-150-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-150-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-151            </intent-filter>
-152            <intent-filter>
-152-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-153                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-153-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-153-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-154            </intent-filter>
-155        </receiver>
-156    </application>
-157
-158</manifest>
+39        android:theme="@android:style/Theme.Material.Light.NoActionBar" >
+39-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:3:18-81
+40        <activity
+40-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:4:9-9:20
+41            android:name="com.stride.workouts.MainActivity"
+41-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:4:19-47
+42            android:exported="true" >
+42-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:4:48-71
+43            <intent-filter>
+43-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:5:13-8:29
+44                <action android:name="android.intent.action.MAIN" />
+44-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:6:17-69
+44-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:6:25-66
+45
+46                <category android:name="android.intent.category.LAUNCHER" />
+46-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:7:17-77
+46-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:7:27-74
+47            </intent-filter>
+48        </activity>
+49
+50        <service
+50-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:10:9-15:19
+51            android:name="com.stride.workouts.WorkoutSyncService"
+51-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:10:18-52
+52            android:exported="true" >
+52-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:10:53-76
+53            <intent-filter>
+53-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:11:13-14:29
+54                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+54-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:12:17-87
+54-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:12:25-84
+55
+56                <data
+56-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:17-94
+57                    android:host="*"
+57-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:45-61
+58                    android:pathPrefix="/workout"
+58-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:62-91
+59                    android:scheme="wear" />
+59-->C:\Users\jarvi\Documents\git\WorkoutApp\app\src\main\AndroidManifest.xml:13:23-44
+60            </intent-filter>
+61        </service>
+62
+63        <uses-library
+63-->[androidx.wear:wear-remote-interactions:1.2.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\453dc06b294e1021f3314fe7cd46e724\workspace\transformed\wear-remote-interactions-1.2.0\AndroidManifest.xml:23:9-25:40
+64            android:name="wear-sdk"
+64-->[androidx.wear:wear-remote-interactions:1.2.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\453dc06b294e1021f3314fe7cd46e724\workspace\transformed\wear-remote-interactions-1.2.0\AndroidManifest.xml:24:13-36
+65            android:required="false" />
+65-->[androidx.wear:wear-remote-interactions:1.2.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\453dc06b294e1021f3314fe7cd46e724\workspace\transformed\wear-remote-interactions-1.2.0\AndroidManifest.xml:25:13-37
+66
+67        <activity
+67-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+68            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+68-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+69            android:exported="false"
+69-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+70            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+70-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\c944559a58c16baff0101eaec99b4ada\workspace\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+71
+72        <provider
+72-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:29:9-37:20
+73            android:name="androidx.startup.InitializationProvider"
+73-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:30:13-67
+74            android:authorities="com.stride.workouts.androidx-startup"
+74-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:31:13-68
+75            android:exported="false" >
+75-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:32:13-37
+76            <meta-data
+76-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:34:13-36:52
+77                android:name="androidx.work.WorkManagerInitializer"
+77-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:35:17-68
+78                android:value="androidx.startup" />
+78-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:36:17-49
+79            <meta-data
+79-->[androidx.emoji2:emoji2:1.3.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\1e681d3d9a46dcc64aed5dc782e6466a\workspace\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+80                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+80-->[androidx.emoji2:emoji2:1.3.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\1e681d3d9a46dcc64aed5dc782e6466a\workspace\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+81                android:value="androidx.startup" />
+81-->[androidx.emoji2:emoji2:1.3.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\1e681d3d9a46dcc64aed5dc782e6466a\workspace\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+82            <meta-data
+82-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\d35af1cc73e6cf8b6a3ffd66f46f861d\workspace\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+83                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+83-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\d35af1cc73e6cf8b6a3ffd66f46f861d\workspace\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+84                android:value="androidx.startup" />
+84-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\d35af1cc73e6cf8b6a3ffd66f46f861d\workspace\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+85            <meta-data
+85-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+87                android:value="androidx.startup" />
+87-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+88        </provider>
+89
+90        <service
+90-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:39:9-45:35
+91            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+91-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:40:13-84
+92            android:directBootAware="false"
+92-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:41:13-44
+93            android:enabled="@bool/enable_system_job_service_default"
+93-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:42:13-70
+94            android:exported="true"
+94-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:43:13-36
+95            android:permission="android.permission.BIND_JOB_SERVICE" />
+95-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:44:13-69
+96        <service
+96-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:46:9-52:35
+97            android:name="androidx.work.impl.foreground.SystemForegroundService"
+97-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:47:13-81
+98            android:directBootAware="false"
+98-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:48:13-44
+99            android:enabled="@bool/enable_system_foreground_service_default"
+99-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:49:13-77
+100            android:exported="false" />
+100-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:50:13-37
+101
+102        <receiver
+102-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:54:9-59:35
+103            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+103-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:55:13-88
+104            android:directBootAware="false"
+104-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:56:13-44
+105            android:enabled="true"
+105-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:57:13-35
+106            android:exported="false" />
+106-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:58:13-37
+107        <receiver
+107-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:60:9-69:20
+108            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+108-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:61:13-88
+109            android:directBootAware="false"
+109-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:62:13-44
+110            android:enabled="false"
+110-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:63:13-36
+111            android:exported="false" >
+111-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:64:13-37
+112            <intent-filter>
+112-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:66:13-68:29
+113                <action android:name="android.intent.action.BOOT_COMPLETED" />
+113-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:67:17-79
+113-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:67:25-76
+114            </intent-filter>
+115        </receiver>
+116        <receiver
+116-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:70:9-80:20
+117            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+117-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:71:13-78
+118            android:directBootAware="false"
+118-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:72:13-44
+119            android:enabled="true"
+119-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:73:13-35
+120            android:exported="true"
+120-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:74:13-36
+121            android:permission="android.permission.DUMP" >
+121-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:75:13-57
+122            <intent-filter>
+122-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:77:13-79:29
+123                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+123-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:78:17-88
+123-->[androidx.work:work-runtime:2.12.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\430ca0409c90d61b59a9dd35fa197eab\workspace\transformed\work-runtime-2.12.0\AndroidManifest.xml:78:25-85
+124            </intent-filter>
+125        </receiver>
+126
+127        <service
+127-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:24:9-28:63
+128            android:name="androidx.room.MultiInstanceInvalidationService"
+128-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:25:13-74
+129            android:directBootAware="true"
+129-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:26:13-43
+130            android:exported="false" />
+130-->[androidx.room:room-runtime-android:2.7.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\bc0df2145c39216abff157a38be58f4c\workspace\transformed\room-runtime-release\AndroidManifest.xml:27:13-37
+131
+132        <meta-data
+132-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\b3f0588c4cf8a1821e616001f71278e3\workspace\transformed\play-services-basement-18.10.0\AndroidManifest.xml:21:9-23:69
+133            android:name="com.google.android.gms.version"
+133-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\b3f0588c4cf8a1821e616001f71278e3\workspace\transformed\play-services-basement-18.10.0\AndroidManifest.xml:22:13-58
+134            android:value="@integer/google_play_services_version" />
+134-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\b3f0588c4cf8a1821e616001f71278e3\workspace\transformed\play-services-basement-18.10.0\AndroidManifest.xml:23:13-66
+135
+136        <receiver
+136-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+137            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+138            android:directBootAware="false"
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+139            android:enabled="true"
+139-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+140            android:exported="true"
+140-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+141            android:permission="android.permission.DUMP" >
+141-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+142            <intent-filter>
+142-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+143                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+143-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+143-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+144            </intent-filter>
+145            <intent-filter>
+145-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+146                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+146-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+146-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+147            </intent-filter>
+148            <intent-filter>
+148-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+149                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+149-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+149-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+150            </intent-filter>
+151            <intent-filter>
+151-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+152                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+152-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+152-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\jarvi\.gradle\caches\9.3.0\transforms\66d83d9ab0525172461c3f918b84dde5\workspace\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+153            </intent-filter>
+154        </receiver>
+155    </application>
+156
+157</manifest>

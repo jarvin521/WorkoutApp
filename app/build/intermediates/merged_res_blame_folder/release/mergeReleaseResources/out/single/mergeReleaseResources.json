@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.stride.workouts.app-release-60:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.stride.workouts.app-main-61:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.stride.workouts.app-release-60:/drawable-nodpi_winged_lion.jpeg.flat",
+        "source": "com.stride.workouts.app-main-61:/drawable-nodpi/winged_lion.jpeg"
+    },
+    {
+        "merged": "com.stride.workouts.app-release-60:/mipmap-nodpi_ic_launcher.jpeg.flat",
+        "source": "com.stride.workouts.app-main-61:/mipmap-nodpi/ic_launcher.jpeg"
+    }
+]

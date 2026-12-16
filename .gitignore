@@ -1,0 +1,15 @@
+releases/
+
+# Local Android SDK path
+local.properties
+
+# Gradle and Kotlin build caches / generated output
+.gradle/
+.kotlin/
+**/build/
+
+# Android Studio local state
+.idea/caches/
+.idea/deploymentTargetSelector.xml
+.idea/studiobot.xml
+.idea/workspace.xml

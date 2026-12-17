@@ -85,7 +85,10 @@ class WatchActivity : ComponentActivity() {
                 val needed = buildList {
                     add(Manifest.permission.BODY_SENSORS)
                     add(Manifest.permission.ACTIVITY_RECOGNITION)
-                    if (kind == "Run" || kind == "Walk") add(Manifest.permission.ACCESS_FINE_LOCATION)
+                    if (kind == "Run" || kind == "Walk") {
+                        add(Manifest.permission.ACCESS_FINE_LOCATION)
+                        add(Manifest.permission.ACCESS_COARSE_LOCATION)
+                    }
                 }.distinct().filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
                 if (needed.isNotEmpty()) permissionLauncher.launch(needed.toTypedArray())
                 else if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.BODY_SENSORS_BACKGROUND) != PackageManager.PERMISSION_GRANTED) {

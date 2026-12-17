@@ -294,19 +294,38 @@ class WorkoutRecordingService : Service() {
 
     private fun startLocationUpdates() {
         if (workoutKind != "Run" && workoutKind != "Walk" || locationUpdatesStarted) return
-        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        val hasFine = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        val hasCoarse = checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        if (!hasFine && !hasCoarse) {
             WorkoutSessionUi.status = "Allow location access to record your route"
             return
         }
         runCatching {
-            locationManager.requestLocationUpdates(
-                LocationManager.GPS_PROVIDER,
-                LOCATION_UPDATE_INTERVAL_MS,
-                0f,
-                locationListener,
-                Looper.getMainLooper()
-            )
-            locationUpdatesStarted = true
+            var registered = false
+            if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                locationManager.requestLocationUpdates(
+                    LocationManager.GPS_PROVIDER,
+                    LOCATION_UPDATE_INTERVAL_MS,
+                    0f,
+                    locationListener,
+                    Looper.getMainLooper()
+                )
+                registered = true
+            }
+            if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                locationManager.requestLocationUpdates(
+                    LocationManager.NETWORK_PROVIDER,
+                    LOCATION_UPDATE_INTERVAL_MS,
+                    0f,
+                    locationListener,
+                    Looper.getMainLooper()
+                )
+                registered = true
+            }
+            locationUpdatesStarted = registered
+            if (!registered) {
+                WorkoutSessionUi.status = "Turn on location/GPS in watch settings"
+            }
         }.onFailure {
             WorkoutSessionUi.status = "Route tracking could not start: ${it.message ?: "check location settings"}"
         }
@@ -321,8 +340,14 @@ class WorkoutRecordingService : Service() {
     private fun recordLocation(location: Location) {
         if (!WorkoutSessionUi.isActive || WorkoutSessionUi.isPaused) return
         if (location.hasAccuracy() && location.accuracy > MAX_ROUTE_ACCURACY_METERS) return
-        val elapsedMs = location.elapsedRealtimeNanos / 1_000_000L - startedElapsedMs - totalPausedMs
-        if (elapsedMs < 0L || !location.latitude.isFinite() || !location.longitude.isFinite()) return
+
+        val rawElapsedMs = if (location.elapsedRealtimeNanos > 0L) {
+            location.elapsedRealtimeNanos / 1_000_000L
+        } else {
+            SystemClock.elapsedRealtime()
+        }
+        val elapsedMs = (rawElapsedMs - startedElapsedMs - totalPausedMs).coerceAtLeast(0L)
+        if (!location.latitude.isFinite() || !location.longitude.isFinite()) return
 
         val second = ((elapsedMs / LOCATION_BUCKET_MS) * (LOCATION_BUCKET_MS / 1_000L)).toInt()
         val previous = locationSamples.values.lastOrNull()
@@ -488,8 +513,8 @@ class WorkoutRecordingService : Service() {
         private const val NOTIFICATION_ID = 27
         private const val LOCATION_UPDATE_INTERVAL_MS = 5_000L
         private const val LOCATION_BUCKET_MS = 5_000L
-        private const val MIN_ROUTE_MOVEMENT_METERS = 2f
-        private const val MAX_ROUTE_ACCURACY_METERS = 50f
+        private const val MIN_ROUTE_MOVEMENT_METERS = 1f
+        private const val MAX_ROUTE_ACCURACY_METERS = 100f
         private const val PREFERENCES = "active_watch_workout"
         private const val KEY_ACTIVE = "active"
         private const val KEY_KIND = "kind"

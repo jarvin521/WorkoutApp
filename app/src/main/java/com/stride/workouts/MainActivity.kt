@@ -69,6 +69,7 @@ import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.annotations.PolylineOptions
+import org.maplibre.android.annotations.MarkerOptions
 import androidx.compose.ui.viewinterop.AndroidView
 
 private val WorkoutKinds = listOf("Strength", "Ride", "Run", "Walk", "Cardio")
@@ -567,12 +568,12 @@ private fun WorkoutCard(workout: Workout, onClick: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Text(details.joinToString(" · "), color = Color.Gray, style = MaterialTheme.typography.bodySmall)
         }
-        if (workout.heartRateSamples.isNotEmpty() || workout.locationSamples.size >= 2) {
+        if (workout.heartRateSamples.isNotEmpty() || workout.locationSamples.isNotEmpty()) {
             Spacer(Modifier.height(10.dp))
             Text(
                 when {
-                    workout.heartRateSamples.isNotEmpty() && workout.locationSamples.size >= 2 -> "View heart-rate chart and route"
-                    workout.locationSamples.size >= 2 -> "View route"
+                    workout.heartRateSamples.isNotEmpty() && workout.locationSamples.isNotEmpty() -> "View heart-rate chart and route"
+                    workout.locationSamples.isNotEmpty() -> "View route"
                     else -> "View heart-rate chart"
                 },
                 color = Navy,
@@ -784,7 +785,7 @@ private fun WorkoutDetailsDialog(workout: Workout, onDismiss: () -> Unit, onDele
                     }
                     Text("${missingSeconds / 60}:${(missingSeconds % 60).toString().padStart(2, '0')} without heart-rate samples", color = Color.Gray, style = MaterialTheme.typography.bodySmall)
                 }
-                if (workout.locationSamples.size >= 2) {
+                if (workout.locationSamples.isNotEmpty()) {
                     Text("ROUTE", fontWeight = FontWeight.Bold)
                     WorkoutRouteMap(workout.locationSamples)
                 } else if (workout.kind == "Run" || workout.kind == "Walk") {
@@ -822,10 +823,15 @@ private fun WorkoutRouteMap(samples: List<LocationSample>) {
                     map.setStyle("https://tiles.openfreemap.org/styles/liberty") {
                         if (points.size >= 2) {
                             map.addPolyline(PolylineOptions().addAll(points).color(android.graphics.Color.rgb(214, 174, 84)).width(5f))
+                            map.addMarker(MarkerOptions().position(points.first()).title("Start"))
+                            map.addMarker(MarkerOptions().position(points.last()).title("Finish"))
                             val boundsBuilder = LatLngBounds.Builder()
                             points.forEach { boundsBuilder.include(it) }
                             val bounds = boundsBuilder.build()
                             map.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds, 32))
+                        } else if (points.size == 1) {
+                            map.addMarker(MarkerOptions().position(points.first()).title("Workout Location"))
+                            map.animateCamera(CameraUpdateFactory.newLatLngZoom(points.first(), 16.0))
                         }
                     }
                 }
